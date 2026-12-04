@@ -1,20 +1,20 @@
-# Kanban D - pipeline settings for the TRIO-D family
+# Kanban E - pipeline settings for the TRIO-E family
 # Run from ~/GM5_family/mdt with:
 #   snakemake -s pipeline/main.smk --configfile pipeline/config.yaml --directory results --cores 2
 # --directory results means every path below is relative to ~/GM5_family/mdt/results
 
-# Sample name -> read group ID. All three were sequenced on flowcell CA9KRANXX lane 5,
-# so the sample name is added to keep each read group ID unique (as the TRIO-D README asks).
+# Sample name -> read group ID. All three were sequenced on flowcell CBE2MANXX lane 7,
+# so the sample name is added to keep each read group ID unique (as the TRIO-E README asks).
 samples:
-  TRIO-D_1-1: CA9KRANXX.5.TRIO-D_1-1   # mother, 83, unaffected
-  TRIO-D_1-2: CA9KRANXX.5.TRIO-D_1-2   # father, 85, unaffected
-  TRIO-D_2-1: CA9KRANXX.5.TRIO-D_2-1   # proband, female, 58, PAH
+  TRIO-E_1-1: CBE2MANXX.7.TRIO-E_1-1   # mother, 61, unaffected
+  TRIO-E_1-2: CBE2MANXX.7.TRIO-E_1-2   # father, 64, unaffected
+  TRIO-E_2-1: CBE2MANXX.7.TRIO-E_2-1   # proband, female, 34, PAH
 
-family: TRIO-D
-ped: ../pipeline/TRIO-D.ped
+family: TRIO-E
+ped: ../pipeline/TRIO-E.ped
 
 # All six FASTQs are symlinked here by the download cell (parents and proband are in different folders)
-reads_dir: ../TRIO-D/fastq
+reads_dir: ../TRIO-E/fastq
 reference: ../../reference/GRCh38_GM5.fa
 regions: ../../resources/regions_GRCh38.bed
 dbsnp: ../../resources/dbsnp157_GM5.vcf.gz
@@ -28,8 +28,8 @@ min_dp: 10
 
 # --- Pedigree check and candidates (ped branch) ---
 trio:
-  proband: TRIO-D_2-1
-  father: TRIO-D_1-2
-  mother: TRIO-D_1-1
+  proband: TRIO-E_2-1
+  father: TRIO-E_1-2
+  mother: TRIO-E_1-1
 pah_genes: ../../resources/PAH_PanelApp_green_genes.txt
 max_af: 0.001                # "rare": gnomAD v4.1 exome/genome AF below this

@@ -1,4 +1,4 @@
-# Kanban D - BAM -> VCF (vcf branch, owner: Alice)
+# Kanban E - BAM -> VCF (vcf branch, owner: Alice)
 # Joint genotyping of the trio, normalise, rsIDs, low-quality flags, VEP, stats.
 # Included by pipeline/main.smk; uses SAMPLES, REF, REGIONS from pipeline/Snakefile.
 # Final handoff: vcf/{family}.final.vcf.gz (+ .tbi), relative to results/.
