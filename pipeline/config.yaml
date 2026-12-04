@@ -20,3 +20,8 @@ regions: ../../resources/regions_GRCh38.bed
 dbsnp: ../../resources/dbsnp157_GM5.vcf.gz
 mills: ../../resources/Mills_1000G_indels_GM5.vcf.gz
 adapters: ../../resources/TruSeq3-PE-2.fa
+
+# --- BAM -> VCF (vcf branch) ---
+vep_cache: $HOME/.vep        # offline VEP 116 GRCh38 cache (gnomAD v4.1, ClinVar)
+min_gq: 20                   # genotypes below these are flagged LowGQDP, not removed
+min_dp: 10
