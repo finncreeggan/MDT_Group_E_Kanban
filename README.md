@@ -6,7 +6,7 @@ GM5 Bioinformatics hackathon, 4 Dec 2026. From the TRIO-D family's raw exome rea
 
 ```bash
 conda activate gm5
-cd ~/GM5_family && git clone https://github.com/<team>/<repo>.git mdt
+cd ~/GM5_family && git clone https://github.com/finncreeggan/MDT_Group_E_Kanban.git mdt
 cd mdt && jupyter lab        # open Kanban_D_TRIO-D.ipynb → Restart Kernel and Run All Cells
 ```
 

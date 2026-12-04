@@ -8,7 +8,7 @@ The repo *is* the notebook's working folder. Clone it as `~/GM5_family/mdt`, bec
 
 ```bash
 cd ~/GM5_family
-git clone https://github.com/<team>/<repo>.git mdt
+git clone https://github.com/finncreeggan/MDT_Group_E_Kanban.git mdt
 cd mdt
 ```
 
