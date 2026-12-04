@@ -1,4 +1,4 @@
-# Kanban D - pipeline entry point (owner: infra). Each stage lives in its own file and owner's branch:
+# Kanban E - pipeline entry point (owner: infra). Each stage lives in its own file and owner's branch:
 #   Snakefile     FASTQ -> BAM -> gVCF       (bam branch: Abbagail; haplotype_caller: Alice)
 #   vcf.smk       gVCFs -> final trio VCF    (vcf branch: Alice)
 #   clinical.smk  pedigree check + candidates (ped branch)

@@ -15,25 +15,25 @@ cd mdt
 ```
 mdt/                        ← repo root = ~/GM5_family/mdt
 ├── README.md               how to run it, who does what
-├── Kanban_D_TRIO-D.ipynb   THE deliverable notebook (one owner, see §4)
+├── Kanban_E_TRIO-E.ipynb   THE deliverable notebook (one owner, see §4)
 ├── pipeline/
 │   ├── Snakefile           Practical 7 pipeline, extended by the team
-│   ├── config.yaml         TRIO-D samples, read groups, paths
-│   └── TRIO-D.ped          pedigree
+│   ├── config.yaml         TRIO-E samples, read groups, paths
+│   └── TRIO-E.ped          pedigree
 ├── notebooks/              each person's scratch notebook
 ├── scripts/                small helper scripts (.sh / .py / .R)
 ├── docs/                   these plans + workshop summary
 └── .gitignore              keeps data and results out of git
-# Not in git (ignored): TRIO-D/ (reads), results/, logs/, .snakemake/
+# Not in git (ignored): TRIO-E/ (reads), results/, logs/, .snakemake/
 ```
 
 ## 2. Who owns what
 
 | Person | Branch | Owns these files | Hands over |
 |---|---|---|---|
-| **Me** (infrastructure, then PED) | `infra`, later `ped` | `README.md`, `.gitignore`, `docs/`, `pipeline/config.yaml`, `pipeline/TRIO-D.ped` | Repo set up, download cell, PED file + summary tables for the clinical team |
+| **Me** (infrastructure, then PED) | `infra`, later `ped` | `README.md`, `.gitignore`, `docs/`, `pipeline/config.yaml`, `pipeline/TRIO-E.ped` | Repo set up, download cell, PED file + summary tables for the clinical team |
 | **Abbagail** (FASTQ → BAM/CRAM) | `bam` | Snakefile rules `fastqc` … `apply_bqsr`, plus a new `cram` rule | `results/bam/{sample}.recal.bam` + `.bai` and `results/cram/{sample}.cram` + `.crai` |
-| **Alice** (BAM → VCF) | `vcf` | Snakefile rules `haplotype_caller` onwards (joint genotyping, normalise, VEP, filters) | `results/vcf/TRIO-D.final.vcf.gz` + `.tbi` |
+| **Alice** (BAM → VCF) | `vcf` | Snakefile rules `haplotype_caller` onwards (joint genotyping, normalise, VEP, filters) | `results/vcf/TRIO-E.final.vcf.gz` + `.tbi` |
 
 One person owns each file. If you need to change someone else's file, tell them first (or open an issue). This avoids almost every merge conflict.
 
@@ -56,7 +56,7 @@ Merge small and often (every 20–30 min). Don't sit on one large change until 1
 
 Git can't merge two people's edits to the same `.ipynb` cleanly. So:
 
-- **Only one person edits `Kanban_D_TRIO-D.ipynb`.** I suggest me, as the infrastructure owner. Everyone else experiments in `notebooks/<name>.ipynb`.
+- **Only one person edits `Kanban_E_TRIO-E.ipynb`.** I suggest me, as the infrastructure owner. Everyone else experiments in `notebooks/<name>.ipynb`.
 - Put the real logic in the Snakefile or `scripts/`. The main notebook just calls them (`!snakemake ...`, `!bash scripts/x.sh`) with a Markdown cell explaining each step. That way people edit plain text files, which git merges easily.
 - **Before committing a notebook:** *Kernel → Restart Kernel and Clear Outputs*, then save. Outputs are large, noisy and full of conflicts.
 

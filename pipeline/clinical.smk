@@ -1,4 +1,4 @@
-# Kanban D - pedigree check and candidate table (ped branch, owner: infra/me)
+# Kanban E - pedigree check and candidate table (ped branch, owner: infra/me)
 # Included by pipeline/main.smk. Handoff 3 to the clinical team: clinical/candidates.tsv (+ PED copy).
 
 PED = config["ped"]
