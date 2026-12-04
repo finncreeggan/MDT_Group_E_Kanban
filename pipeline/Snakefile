@@ -1,0 +1,134 @@
+# GM5 Bioinformatics - Practical 7, Part A
+# From raw reads to a gVCF for each parent of the TRIO-A family.
+# These are the same steps you ran by hand for the proband in Practicals 2-5.
+#
+#   snakemake -n                                # dry run: list the jobs
+#   snakemake --dag | dot -Tpng > dag.png       # draw the workflow
+#   snakemake --cores 2                         # run it
+
+configfile: "config.yaml"
+
+SAMPLES = config["samples"]      # sample name -> read group ID (flowcell.lane)
+REF = config["reference"]
+REGIONS = config["regions"]
+
+
+rule all:
+    input:
+        expand("gvcf/{sample}.g.vcf.gz", sample=SAMPLES),
+        "qc/multiqc_report.html"
+
+
+rule fastqc:
+    input:
+        config["reads_dir"] + "/{sample}_{read}.fastq.gz"
+    output:
+        html="qc/{sample}_{read}_fastqc.html",
+        zip="qc/{sample}_{read}_fastqc.zip"
+    shell:
+        "fastqc --quiet --outdir qc {input}"
+
+
+rule trim:
+    input:
+        r1=config["reads_dir"] + "/{sample}_R1.fastq.gz",
+        r2=config["reads_dir"] + "/{sample}_R2.fastq.gz"
+    output:
+        r1="trimmed/{sample}_R1.trim.paired.fastq.gz",
+        u1="trimmed/{sample}_R1.trim.unpaired.fastq.gz",
+        r2="trimmed/{sample}_R2.trim.paired.fastq.gz",
+        u2="trimmed/{sample}_R2.trim.unpaired.fastq.gz"
+    params:
+        adapters=config["adapters"]
+    log:
+        "logs/{sample}.trimmomatic.log"
+    shell:
+        "trimmomatic PE -phred33 -threads 1 "
+        "{input.r1} {input.r2} {output.r1} {output.u1} {output.r2} {output.u2} "
+        "ILLUMINACLIP:{params.adapters}:2:30:10 "
+        "LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36 2> {log}"
+
+
+rule align:
+    input:
+        r1="trimmed/{sample}_R1.trim.paired.fastq.gz",
+        r2="trimmed/{sample}_R2.trim.paired.fastq.gz"
+    output:
+        bam="bam/{sample}.sorted.bam",
+        bai="bam/{sample}.sorted.bam.bai"
+    params:
+        ref=REF,
+        rg=lambda wildcards: "@RG\\tID:{id}\\tSM:{sm}\\tLB:{sm}_lib1\\tPL:ILLUMINA\\tPU:{id}".format(
+            id=SAMPLES[wildcards.sample], sm=wildcards.sample)
+    threads: 2
+    log:
+        "logs/{sample}.bwa.log"
+    shell:
+        "bwa mem -t {threads} -R '{params.rg}' {params.ref} {input.r1} {input.r2} 2> {log} "
+        "| samtools sort -o {output.bam} - && samtools index {output.bam}"
+
+
+rule mark_duplicates:
+    input:
+        "bam/{sample}.sorted.bam"
+    output:
+        bam="bam/{sample}.dedup.bam",
+        metrics="qc/{sample}.dup_metrics.txt"
+    log:
+        "logs/{sample}.markdup.log"
+    shell:
+        "gatk MarkDuplicates -I {input} -O {output.bam} -M {output.metrics} 2> {log} "
+        "&& samtools index {output.bam}"
+
+
+rule base_recalibrator:
+    input:
+        "bam/{sample}.dedup.bam"
+    output:
+        "bqsr/{sample}.recal.table"
+    params:
+        ref=REF, regions=REGIONS, dbsnp=config["dbsnp"], mills=config["mills"]
+    log:
+        "logs/{sample}.baserecalibrator.log"
+    shell:
+        "gatk BaseRecalibrator -R {params.ref} -I {input} -L {params.regions} "
+        "--known-sites {params.dbsnp} --known-sites {params.mills} -O {output} 2> {log}"
+
+
+rule apply_bqsr:
+    input:
+        bam="bam/{sample}.dedup.bam",
+        table="bqsr/{sample}.recal.table"
+    output:
+        "bam/{sample}.recal.bam"
+    params:
+        ref=REF
+    log:
+        "logs/{sample}.applybqsr.log"
+    shell:
+        "gatk ApplyBQSR -R {params.ref} -I {input.bam} --bqsr-recal-file {input.table} "
+        "-O {output} 2> {log}"
+
+
+rule haplotype_caller:
+    input:
+        "bam/{sample}.recal.bam"
+    output:
+        "gvcf/{sample}.g.vcf.gz"
+    params:
+        ref=REF, regions=REGIONS
+    log:
+        "logs/{sample}.haplotypecaller.log"
+    shell:
+        "gatk HaplotypeCaller -R {params.ref} -I {input} -L {params.regions} "
+        "-ERC GVCF -O {output} 2> {log}"
+
+
+rule multiqc:
+    input:
+        expand("qc/{sample}_{read}_fastqc.zip", sample=SAMPLES, read=["R1", "R2"]),
+        expand("qc/{sample}.dup_metrics.txt", sample=SAMPLES)
+    output:
+        "qc/multiqc_report.html"
+    shell:
+        "multiqc --quiet --force --outdir qc --filename multiqc_report.html qc logs"

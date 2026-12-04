@@ -1,0 +1,22 @@
+# Kanban D - pipeline settings for the TRIO-D family
+# Run from ~/GM5_family/mdt with:
+#   snakemake -s pipeline/Snakefile --configfile pipeline/config.yaml --directory results --cores 2
+# --directory results means every path below is relative to ~/GM5_family/mdt/results
+
+# Sample name -> read group ID. All three were sequenced on flowcell CA9KRANXX lane 5,
+# so the sample name is added to keep each read group ID unique (as the TRIO-D README asks).
+samples:
+  TRIO-D_1-1: CA9KRANXX.5.TRIO-D_1-1   # mother, 83, unaffected
+  TRIO-D_1-2: CA9KRANXX.5.TRIO-D_1-2   # father, 85, unaffected
+  TRIO-D_2-1: CA9KRANXX.5.TRIO-D_2-1   # proband, female, 58, PAH
+
+family: TRIO-D
+ped: ../pipeline/TRIO-D.ped
+
+# All six FASTQs are symlinked here by the download cell (parents and proband are in different folders)
+reads_dir: ../TRIO-D/fastq
+reference: ../../reference/GRCh38_GM5.fa
+regions: ../../resources/regions_GRCh38.bed
+dbsnp: ../../resources/dbsnp157_GM5.vcf.gz
+mills: ../../resources/Mills_1000G_indels_GM5.vcf.gz
+adapters: ../../resources/TruSeq3-PE-2.fa
