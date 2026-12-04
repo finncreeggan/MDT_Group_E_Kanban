@@ -1,6 +1,6 @@
 # Kanban D - pipeline settings for the TRIO-D family
 # Run from ~/GM5_family/mdt with:
-#   snakemake -s pipeline/Snakefile --configfile pipeline/config.yaml --directory results --cores 2
+#   snakemake -s pipeline/main.smk --configfile pipeline/config.yaml --directory results --cores 2
 # --directory results means every path below is relative to ~/GM5_family/mdt/results
 
 # Sample name -> read group ID. All three were sequenced on flowcell CA9KRANXX lane 5,
@@ -25,3 +25,11 @@ adapters: ../../resources/TruSeq3-PE-2.fa
 vep_cache: $HOME/.vep        # offline VEP 116 GRCh38 cache (gnomAD v4.1, ClinVar)
 min_gq: 20                   # genotypes below these are flagged LowGQDP, not removed
 min_dp: 10
+
+# --- Pedigree check and candidates (ped branch) ---
+trio:
+  proband: TRIO-D_2-1
+  father: TRIO-D_1-2
+  mother: TRIO-D_1-1
+pah_genes: ../../resources/PAH_PanelApp_green_genes.txt
+max_af: 0.001                # "rare": gnomAD v4.1 exome/genome AF below this

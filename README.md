@@ -10,7 +10,7 @@ cd ~/GM5_family && git clone https://github.com/finncreeggan/MDT_Group_E_Kanban.
 cd mdt && jupyter lab        # open Kanban_D_TRIO-D.ipynb → Restart Kernel and Run All Cells
 ```
 
-The notebook downloads the reads, runs `pipeline/Snakefile`, and ends with the candidate table.
+The notebook downloads the reads, runs `pipeline/main.smk` (which includes `Snakefile` → `vcf.smk` → `clinical.smk`), and ends with the candidate table in `results/clinical/candidates.tsv`.
 
 ## Team
 

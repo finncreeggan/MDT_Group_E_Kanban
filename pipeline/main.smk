@@ -11,7 +11,10 @@ rule kanban_d_all:            # first rule = default target
     input:
         "qc/multiqc_report.html",
         f"vcf/{FAMILY}.final.vcf.gz.tbi",
-        f"qc/{FAMILY}.bcftools_stats.txt"
+        f"qc/{FAMILY}.bcftools_stats.txt",
+        f"qc/{FAMILY}.mendelian.txt",
+        "clinical/candidates.tsv"
 
 include: "Snakefile"
 include: "vcf.smk"
+include: "clinical.smk"
